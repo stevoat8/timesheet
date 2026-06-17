@@ -1,6 +1,6 @@
-using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
 using TimeSheet.Api.Dtos;
+using TimeSheet.Api.Helpers;
 using TimeSheet.Api.Mappings;
 using TimeSheet.Api.Services;
 
@@ -10,18 +10,15 @@ namespace TimeSheet.Api.Controllers;
 [Route("api/[controller]")]
 public class TageController(ITagService tagService) : ControllerBase
 {
-    [HttpGet("{datum}")]
-    public async Task<ActionResult<TagDto>> GetByDatum(string datum, CancellationToken cancellationToken)
+    [HttpGet("{date}")]
+    public async Task<ActionResult<TagDto>> GetByDatum(string date, CancellationToken cancellationToken)
     {
-        if (!DateOnly.TryParseExact(datum, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsedDatum))
+        if (!DateValidationHelper.TryParseRequiredIsoDate(date, out var parsedDate))
         {
-            return BadRequest(new ValidationProblemDetails(new Dictionary<string, string[]>
-            {
-                ["datum"] = ["datum must be a valid ISO date in the format yyyy-MM-dd."]
-            }));
+            return BadRequest(DateValidationHelper.CreateIsoDateValidationProblem(nameof(date)));
         }
 
-        var tag = await tagService.GetByDatumAsync(parsedDatum, cancellationToken);
+        var tag = await tagService.GetByDatumAsync(parsedDate, cancellationToken);
 
         return tag is null 
             ? NotFound() 

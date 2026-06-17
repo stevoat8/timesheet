@@ -8,7 +8,7 @@ public interface IWochenzeitService
     Task<IReadOnlyCollection<Wochenzeit>> GetAsync(DateOnly? datum, CancellationToken cancellationToken);
 }
 
-public class WochenzeitService(IWochenzeitRepository wochenzeitRepository) : IWochenzeitService
+internal class WochenzeitService(IWochenzeitRepository wochenzeitRepository) : IWochenzeitService
 {
     public Task<IReadOnlyCollection<Wochenzeit>> GetAsync(DateOnly? datum, CancellationToken cancellationToken)
     {

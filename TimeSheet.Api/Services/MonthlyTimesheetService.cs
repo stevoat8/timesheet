@@ -9,7 +9,7 @@ public interface IMonthlyTimesheetService
     Task<MonthlyTimesheet> GetAsync(int year, int month, CancellationToken cancellationToken);
 }
 
-public class MonthlyTimesheetService(ITagRepository tagRepository, IWochenzeitRepository wochenzeitRepository) : IMonthlyTimesheetService
+internal class MonthlyTimesheetService(ITagRepository tagRepository, IWochenzeitRepository wochenzeitRepository) : IMonthlyTimesheetService
 {
     public async Task<MonthlyTimesheet> GetAsync(int year, int month, CancellationToken cancellationToken)
     {

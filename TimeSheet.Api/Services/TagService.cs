@@ -8,7 +8,7 @@ public interface ITagService
     Task<Tag?> GetByDatumAsync(DateOnly datum, CancellationToken cancellationToken);
 }
 
-public class TagService(ITagRepository tagRepository) : ITagService
+internal class TagService(ITagRepository tagRepository) : ITagService
 {
     public Task<Tag?> GetByDatumAsync(DateOnly datum, CancellationToken cancellationToken)
     {
