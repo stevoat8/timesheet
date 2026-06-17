@@ -1,0 +1,19 @@
+@TimeSheet_Api_HostAddress = http://localhost:5020
+
+GET {{TimeSheet_Api_HostAddress}}/api/wochenzeiten
+Accept: application/json
+
+###
+
+GET {{TimeSheet_Api_HostAddress}}/api/wochenzeiten?datum=2026-06-01
+Accept: application/json
+
+###
+
+GET {{TimeSheet_Api_HostAddress}}/api/monthly-timesheet?year=2026&month=6
+Accept: application/json
+
+###
+
+GET {{TimeSheet_Api_HostAddress}}/api/tage/2026-06-01
+Accept: application/json
