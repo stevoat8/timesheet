@@ -19,6 +19,7 @@ var app = builder.Build();
 
 app.UseHttpsRedirection();
 app.MapControllers();
+
 await app.Services.ApplyMigrationsAsync();
 
 app.Run();

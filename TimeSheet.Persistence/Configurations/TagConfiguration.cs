@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using TimeSheet.Domain.Enums;
 using TimeSheet.Domain.Models;
 
 namespace TimeSheet.Persistence.Configurations;
@@ -28,14 +27,5 @@ public class TagConfiguration : IEntityTypeConfiguration<Tag>
         builder.Property(x => x.NkvStunden)
             .HasColumnName("NkvStunden")
             .IsRequired();
-
-        builder.HasData(
-            new Tag
-            {
-                Datum = new DateOnly(2026, 6, 1),
-                Status = DayStatus.Arbeit,
-                KvStunden = 8,
-                NkvStunden = 0
-            });
     }
 }

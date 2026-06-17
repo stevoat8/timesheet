@@ -39,15 +39,6 @@ namespace TimeSheet.Persistence.Migrations
                     b.HasKey("Datum");
 
                     b.ToTable("Tage", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Datum = new DateOnly(2026, 6, 1),
-                            KvStunden = 8.0,
-                            NkvStunden = 0.0,
-                            Status = "Arbeit"
-                        });
                 });
 
             modelBuilder.Entity("TimeSheet.Domain.Models.Wochenzeit", b =>
@@ -77,83 +68,6 @@ namespace TimeSheet.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Wochenzeiten", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            GueltigBis = new DateOnly(2026, 5, 31),
-                            GueltigVon = new DateOnly(2025, 1, 1),
-                            Sollstunden = 6.0,
-                            Wochentag = "Mo"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            GueltigBis = new DateOnly(2026, 5, 31),
-                            GueltigVon = new DateOnly(2025, 1, 1),
-                            Sollstunden = 6.0,
-                            Wochentag = "Di"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            GueltigBis = new DateOnly(2026, 5, 31),
-                            GueltigVon = new DateOnly(2025, 1, 1),
-                            Sollstunden = 7.0,
-                            Wochentag = "Mi"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            GueltigBis = new DateOnly(2026, 5, 31),
-                            GueltigVon = new DateOnly(2025, 1, 1),
-                            Sollstunden = 7.0,
-                            Wochentag = "Do"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            GueltigBis = new DateOnly(2026, 5, 31),
-                            GueltigVon = new DateOnly(2025, 1, 1),
-                            Sollstunden = 6.0,
-                            Wochentag = "Fr"
-                        },
-                        new
-                        {
-                            Id = 6,
-                            GueltigVon = new DateOnly(2026, 6, 1),
-                            Sollstunden = 8.0,
-                            Wochentag = "Mo"
-                        },
-                        new
-                        {
-                            Id = 7,
-                            GueltigVon = new DateOnly(2026, 6, 1),
-                            Sollstunden = 6.0,
-                            Wochentag = "Di"
-                        },
-                        new
-                        {
-                            Id = 8,
-                            GueltigVon = new DateOnly(2026, 6, 1),
-                            Sollstunden = 8.0,
-                            Wochentag = "Mi"
-                        },
-                        new
-                        {
-                            Id = 9,
-                            GueltigVon = new DateOnly(2026, 6, 1),
-                            Sollstunden = 8.0,
-                            Wochentag = "Do"
-                        },
-                        new
-                        {
-                            Id = 10,
-                            GueltigVon = new DateOnly(2026, 6, 1),
-                            Sollstunden = 6.0,
-                            Wochentag = "Fr"
-                        });
                 });
 #pragma warning restore 612, 618
         }
