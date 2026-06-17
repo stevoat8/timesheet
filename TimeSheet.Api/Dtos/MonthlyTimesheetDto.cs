@@ -6,7 +6,7 @@ public record MonthlyTimesheetDto
 
     public int Month { get; init; }
 
-    public IReadOnlyCollection<MonthlyTimesheetDayDto> Days { get; init; } = [];
+    public IReadOnlyCollection<WorkdayDto> Days { get; init; } = [];
 
     public MonthlySummaryDto Summary { get; init; } = new();
 }

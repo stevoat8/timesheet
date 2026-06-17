@@ -4,14 +4,13 @@ using TimeSheet.Domain.Repositories;
 
 namespace TimeSheet.Persistence.Repositories;
 
-internal class WochenzeitRepository(TimeSheetDbContext dbContext) : IWochenzeitRepository
+internal class WochenstundenRepository(TimeSheetDbContext dbContext) : IWochenstundenRepository
 {
-    public async Task<IReadOnlyCollection<Wochenzeit>> GetAllAsync(DateOnly? datum, CancellationToken cancellationToken)
+    public async Task<IReadOnlyCollection<Wochenstunden>> GetAllAsync(DateOnly? datum, CancellationToken cancellationToken)
     {
-        var query = dbContext.Wochenzeiten
+        var query = dbContext.Wochenstunden
             .AsNoTracking()
             .OrderBy(x => x.GueltigVon)
-            .ThenBy(x => x.Wochentag)
             .AsQueryable();
 
         if (datum is not null)
@@ -22,9 +21,9 @@ internal class WochenzeitRepository(TimeSheetDbContext dbContext) : IWochenzeitR
         return await query.ToListAsync(cancellationToken);
     }
 
-    public async Task<IReadOnlyCollection<Wochenzeit>> GetByValidityRangeAsync(DateOnly von, DateOnly bis, CancellationToken cancellationToken)
+    public async Task<IReadOnlyCollection<Wochenstunden>> GetByValidityRangeAsync(DateOnly von, DateOnly bis, CancellationToken cancellationToken)
     {
-        return await dbContext.Wochenzeiten
+        return await dbContext.Wochenstunden
             .AsNoTracking()
             .Where(x => x.GueltigVon <= bis && (x.GueltigBis == null || x.GueltigBis >= von))
             .OrderByDescending(x => x.GueltigVon)

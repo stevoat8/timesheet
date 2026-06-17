@@ -2,13 +2,17 @@ namespace TimeSheet.Domain.Models;
 
 public class MonthlySummary
 {
-    public double TargetHours { get; set; }
+    public double TotalKvHours { get; set; }
 
-    public double BonusThreshold { get; set; }
+    public double TotalNkvHours { get; set; }
 
-    public double KvHours { get; set; }
+    public double KvPercentage { get; set; }
 
-    public double NkvHours { get; set; }
+    public double NkvPercentage { get; set; }
 
-    public double BonusEligibleKvHours { get; set; }
+    public double MonthlyTargetHours { get; set; }
+
+    public double MonthlyTargetKvHours { get; set; }
+
+    public double BonusHours { get; set; }
 }

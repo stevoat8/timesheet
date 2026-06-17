@@ -11,9 +11,10 @@ var connectionString = builder.Configuration.GetConnectionString("TimeSheet")
 
 builder.Services.AddControllers();
 builder.Services.AddPersistence(connectionString);
+builder.Services.AddScoped<IMonthlyStatisticsCalculator, MonthlyStatisticsCalculator>();
 builder.Services.AddScoped<IMonthlyTimesheetService, MonthlyTimesheetService>();
 builder.Services.AddScoped<ITagService, TagService>();
-builder.Services.AddScoped<IWochenzeitService, WochenzeitService>();
+builder.Services.AddScoped<IWochenstundenService, WochenstundenService>();
 
 var app = builder.Build();
 

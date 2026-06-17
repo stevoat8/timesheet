@@ -6,7 +6,7 @@ public class MonthlyTimesheet
 
     public int Month { get; set; }
 
-    public IReadOnlyCollection<MonthlyTimesheetDay> Days { get; set; } = [];
+    public IReadOnlyCollection<Workday> Days { get; set; } = [];
 
     public MonthlySummary Summary { get; set; } = new();
 }

@@ -11,6 +11,6 @@ public static class DependencyInjection
     {
         services.AddDbContext<TimeSheetDbContext>(options => options.UseSqlite(connectionString));
         services.AddScoped<ITagRepository, TagRepository>();
-        services.AddScoped<IWochenzeitRepository, WochenzeitRepository>();
+        services.AddScoped<IWochenstundenRepository, WochenstundenRepository>();
     }
 }

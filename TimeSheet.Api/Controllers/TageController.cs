@@ -10,18 +10,18 @@ namespace TimeSheet.Api.Controllers;
 [Route("api/[controller]")]
 public class TageController(ITagService tagService) : ControllerBase
 {
-    [HttpGet("{date}")]
-    public async Task<ActionResult<TagDto>> GetByDatum(string date, CancellationToken cancellationToken)
+    [HttpGet("{datum}")]
+    public async Task<ActionResult<TagDto>> GetByDatum(string datum, CancellationToken cancellationToken)
     {
-        if (!DateValidationHelper.TryParseRequiredIsoDate(date, out var parsedDate))
+        if (!DateValidationHelper.TryParseRequiredIsoDate(datum, out var parsedDatum))
         {
-            return BadRequest(DateValidationHelper.CreateIsoDateValidationProblem(nameof(date)));
+            return BadRequest(DateValidationHelper.CreateIsoDateValidationProblem(nameof(datum)));
         }
 
-        var tag = await tagService.GetByDatumAsync(parsedDate, cancellationToken);
+        var tag = await tagService.GetByDatumAsync(parsedDatum, cancellationToken);
 
-        return tag is null 
-            ? NotFound() 
+        return tag is null
+            ? NotFound()
             : Ok(tag.MapToDto());
     }
 }

@@ -26,19 +26,22 @@ namespace TimeSheet.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Wochenzeiten",
+                name: "Wochenstunden",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    Wochentag = table.Column<string>(type: "TEXT", nullable: false),
                     GueltigVon = table.Column<DateOnly>(type: "TEXT", nullable: false),
                     GueltigBis = table.Column<DateOnly>(type: "TEXT", nullable: true),
-                    Sollstunden = table.Column<double>(type: "REAL", nullable: false)
+                    MontagStunden = table.Column<double>(type: "REAL", nullable: false),
+                    DienstagStunden = table.Column<double>(type: "REAL", nullable: false),
+                    MittwochStunden = table.Column<double>(type: "REAL", nullable: false),
+                    DonnerstagStunden = table.Column<double>(type: "REAL", nullable: false),
+                    FreitagStunden = table.Column<double>(type: "REAL", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Wochenzeiten", x => x.Id);
+                    table.PrimaryKey("PK_Wochenstunden", x => x.Id);
                 });
         }
 
@@ -49,7 +52,7 @@ namespace TimeSheet.Persistence.Migrations
                 name: "Tage");
 
             migrationBuilder.DropTable(
-                name: "Wochenzeiten");
+                name: "Wochenstunden");
         }
     }
 }

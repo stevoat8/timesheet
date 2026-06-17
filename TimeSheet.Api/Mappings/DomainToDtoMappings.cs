@@ -23,31 +23,34 @@ public static class DomainToDtoMappings
         Summary = monthlyTimesheet.Summary.MapToDto()
     };
 
-    public static MonthlyTimesheetDayDto MapToDto(this MonthlyTimesheetDay day) => new()
+    public static WorkdayDto MapToDto(this Workday workday) => new()
     {
-        Date = day.Date,
-        Weekday = day.Weekday?.ToString() ?? string.Empty,
-        Status = day.Status.ToString(),
-        TargetHours = day.TargetHours,
-        KvHours = day.KvHours,
-        NkvHours = day.NkvHours
+        Date = workday.Date,
+        Status = workday.Status.ToString(),
+        KvHours = workday.KvHours,
+        NkvHours = workday.NkvHours
     };
 
     public static MonthlySummaryDto MapToDto(this MonthlySummary summary) => new()
     {
-        TargetHours = summary.TargetHours,
-        BonusThreshold = summary.BonusThreshold,
-        KvHours = summary.KvHours,
-        NkvHours = summary.NkvHours,
-        BonusEligibleKvHours = summary.BonusEligibleKvHours
+        TotalKvHours = summary.TotalKvHours,
+        TotalNkvHours = summary.TotalNkvHours,
+        KvPercentage = summary.KvPercentage,
+        NkvPercentage = summary.NkvPercentage,
+        MonthlyTargetHours = summary.MonthlyTargetHours,
+        MonthlyTargetKvHours = summary.MonthlyTargetKvHours,
+        BonusHours = summary.BonusHours
     };
 
-    public static WochenzeitDto MapToDto(this Wochenzeit wochenzeit) => new()
+    public static WochenstundenDto MapToDto(this Wochenstunden wochenstunden) => new()
     {
-        Id = wochenzeit.Id,
-        Wochentag = wochenzeit.Wochentag.ToString(),
-        GueltigVon = wochenzeit.GueltigVon,
-        GueltigBis = wochenzeit.GueltigBis,
-        Sollstunden = wochenzeit.Sollstunden
+        Id = wochenstunden.Id,
+        GueltigVon = wochenstunden.GueltigVon,
+        GueltigBis = wochenstunden.GueltigBis,
+        MontagStunden = wochenstunden.MontagStunden,
+        DienstagStunden = wochenstunden.DienstagStunden,
+        MittwochStunden = wochenstunden.MittwochStunden,
+        DonnerstagStunden = wochenstunden.DonnerstagStunden,
+        FreitagStunden = wochenstunden.FreitagStunden
     };
 }

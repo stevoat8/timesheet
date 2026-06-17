@@ -41,12 +41,24 @@ namespace TimeSheet.Persistence.Migrations
                     b.ToTable("Tage", (string)null);
                 });
 
-            modelBuilder.Entity("TimeSheet.Domain.Models.Wochenzeit", b =>
+            modelBuilder.Entity("TimeSheet.Domain.Models.Wochenstunden", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER")
                         .HasColumnName("Id");
+
+                    b.Property<double>("DienstagStunden")
+                        .HasColumnType("REAL")
+                        .HasColumnName("DienstagStunden");
+
+                    b.Property<double>("DonnerstagStunden")
+                        .HasColumnType("REAL")
+                        .HasColumnName("DonnerstagStunden");
+
+                    b.Property<double>("FreitagStunden")
+                        .HasColumnType("REAL")
+                        .HasColumnName("FreitagStunden");
 
                     b.Property<DateOnly?>("GueltigBis")
                         .HasColumnType("TEXT")
@@ -56,18 +68,17 @@ namespace TimeSheet.Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("GueltigVon");
 
-                    b.Property<double>("Sollstunden")
+                    b.Property<double>("MittwochStunden")
                         .HasColumnType("REAL")
-                        .HasColumnName("Sollstunden");
+                        .HasColumnName("MittwochStunden");
 
-                    b.Property<string>("Wochentag")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("Wochentag");
+                    b.Property<double>("MontagStunden")
+                        .HasColumnType("REAL")
+                        .HasColumnName("MontagStunden");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Wochenzeiten", (string)null);
+                    b.ToTable("Wochenstunden", (string)null);
                 });
 #pragma warning restore 612, 618
         }

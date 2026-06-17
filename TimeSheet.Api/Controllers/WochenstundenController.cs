@@ -8,17 +8,17 @@ namespace TimeSheet.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class WochenzeitenController(IWochenzeitService wochenzeitService) : ControllerBase
+public class WochenstundenController(IWochenstundenService wochenstundenService) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<IReadOnlyCollection<WochenzeitDto>>> Get([FromQuery] string? datum, CancellationToken cancellationToken)
+    public async Task<ActionResult<IReadOnlyCollection<WochenstundenDto>>> Get([FromQuery] string? datum, CancellationToken cancellationToken)
     {
         if (!DateValidationHelper.TryParseIsoDate(datum, out var parsedDatum))
         {
             return BadRequest(DateValidationHelper.CreateIsoDateValidationProblem(nameof(datum)));
         }
 
-        var wochenzeiten = await wochenzeitService.GetAsync(parsedDatum, cancellationToken);
-        return Ok(wochenzeiten.Select(x => x.MapToDto()).ToArray());
+        var wochenstunden = await wochenstundenService.GetAsync(parsedDatum, cancellationToken);
+        return Ok(wochenstunden.Select(x => x.MapToDto()).ToArray());
     }
 }

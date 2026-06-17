@@ -8,11 +8,11 @@ internal class TimeSheetDbContext(DbContextOptions<TimeSheetDbContext> options) 
 {
     public DbSet<Tag> Tage => Set<Tag>();
 
-    public DbSet<Wochenzeit> Wochenzeiten => Set<Wochenzeit>();
+    public DbSet<Wochenstunden> Wochenstunden => Set<Wochenstunden>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfiguration(new TagConfiguration());
-        modelBuilder.ApplyConfiguration(new WochenzeitConfiguration());
+        modelBuilder.ApplyConfiguration(new WochenstundenConfiguration());
     }
 }
