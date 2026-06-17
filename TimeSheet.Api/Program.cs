@@ -13,8 +13,8 @@ builder.Services.AddControllers();
 builder.Services.AddPersistence(connectionString);
 builder.Services.AddScoped<IMonthlyStatisticsCalculator, MonthlyStatisticsCalculator>();
 builder.Services.AddScoped<IMonthlyTimesheetService, MonthlyTimesheetService>();
-builder.Services.AddScoped<ITagService, TagService>();
-builder.Services.AddScoped<IWochenstundenService, WochenstundenService>();
+builder.Services.AddScoped<IWorkdayService, WorkdayService>();
+builder.Services.AddScoped<IWeeklyScheduleService, WeeklyScheduleService>();
 
 var app = builder.Build();
 

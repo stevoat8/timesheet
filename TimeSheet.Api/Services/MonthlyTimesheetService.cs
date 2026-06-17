@@ -10,8 +10,8 @@ public interface IMonthlyTimesheetService
 }
 
 internal class MonthlyTimesheetService(
-    ITagRepository tagRepository,
-    IWochenstundenRepository wochenstundenRepository,
+    IWorkdayRepository workdayRepository,
+    IWeeklyScheduleRepository weeklyScheduleRepository,
     IMonthlyStatisticsCalculator monthlyStatisticsCalculator) : IMonthlyTimesheetService
 {
     public async Task<MonthlyTimesheet> GetAsync(int year, int month, CancellationToken cancellationToken)
@@ -19,21 +19,21 @@ internal class MonthlyTimesheetService(
         var monthStart = new DateOnly(year, month, 1);
         var monthEnd = monthStart.AddMonths(1).AddDays(-1);
 
-        var tags = await tagRepository.GetByRangeAsync(monthStart, monthEnd, cancellationToken);
-        var wochenstunden = await wochenstundenRepository.GetByValidityRangeAsync(monthStart, monthEnd, cancellationToken);
-        var tagLookup = tags.ToDictionary(x => x.Datum);
+        var workdays = await workdayRepository.GetByRangeAsync(monthStart, monthEnd, cancellationToken);
+        var weeklySchedules = await weeklyScheduleRepository.GetByValidityRangeAsync(monthStart, monthEnd, cancellationToken);
+        var workdayLookup = workdays.ToDictionary(x => x.Date);
 
-        var workdays = GetRelevantDates(monthStart, monthEnd)
-            .Select(date => CreateWorkday(date, tagLookup))
+        var monthlyWorkdays = GetRelevantDates(monthStart, monthEnd)
+            .Select(date => CreateWorkday(date, workdayLookup))
             .ToArray();
 
-        var summary = monthlyStatisticsCalculator.Calculate(workdays, wochenstunden);
+        var summary = monthlyStatisticsCalculator.Calculate(monthlyWorkdays, weeklySchedules);
 
         return new MonthlyTimesheet
         {
             Year = year,
             Month = month,
-            Days = workdays,
+            Days = monthlyWorkdays,
             Summary = summary
         };
     }
@@ -54,25 +54,19 @@ internal class MonthlyTimesheetService(
         return dates;
     }
 
-    private static Workday CreateWorkday(DateOnly date, IReadOnlyDictionary<DateOnly, Tag> tagLookup)
+    private static Workday CreateWorkday(DateOnly date, IReadOnlyDictionary<DateOnly, Workday> workdayLookup)
     {
-        if (tagLookup.TryGetValue(date, out var tag))
+        if (workdayLookup.TryGetValue(date, out var workday))
         {
-            return new Workday
-            {
-                Date = date,
-                Status = tag.Status,
-                KvHours = tag.KvStunden,
-                NkvHours = tag.NkvStunden
-            };
+            return workday;
         }
 
         return new Workday
         {
             Date = date,
-            Status = DayStatus.NichtErfasst,
-            KvHours = 0,
-            NkvHours = 0
+            Status = WorkdayStatus.NotRecorded,
+            BillableHours = 0,
+            NonBillableHours = 0
         };
     }
 }

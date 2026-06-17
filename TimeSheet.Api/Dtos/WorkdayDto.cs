@@ -6,7 +6,7 @@ public record WorkdayDto
 
     public string Status { get; init; } = string.Empty;
 
-    public double KvHours { get; init; }
+    public double BillableHours { get; init; }
 
-    public double NkvHours { get; init; }
+    public double NonBillableHours { get; init; }
 }

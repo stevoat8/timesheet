@@ -6,13 +6,13 @@ namespace TimeSheet.Persistence;
 
 internal class TimeSheetDbContext(DbContextOptions<TimeSheetDbContext> options) : DbContext(options)
 {
-    public DbSet<Tag> Tage => Set<Tag>();
+    public DbSet<Workday> Workdays => Set<Workday>();
 
-    public DbSet<Wochenstunden> Wochenstunden => Set<Wochenstunden>();
+    public DbSet<WeeklySchedule> WeeklySchedules => Set<WeeklySchedule>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.ApplyConfiguration(new TagConfiguration());
-        modelBuilder.ApplyConfiguration(new WochenstundenConfiguration());
+        modelBuilder.ApplyConfiguration(new WorkdayConfiguration());
+        modelBuilder.ApplyConfiguration(new WeeklyScheduleConfiguration());
     }
 }

@@ -8,41 +8,41 @@ internal static class TimeSheetDataSeeder
 {
     public static async Task SeedAsync(TimeSheetDbContext dbContext)
     {
-        if (!await dbContext.Wochenstunden.AnyAsync())
+        if (!await dbContext.WeeklySchedules.AnyAsync())
         {
-            dbContext.Wochenstunden.AddRange(
-                new Wochenstunden
+            dbContext.WeeklySchedules.AddRange(
+                new WeeklySchedule
                 {
                     Id = 1,
-                    GueltigVon = new DateOnly(2025, 1, 1),
-                    GueltigBis = new DateOnly(2026, 5, 31),
-                    MontagStunden = 6,
-                    DienstagStunden = 6,
-                    MittwochStunden = 7,
-                    DonnerstagStunden = 7,
-                    FreitagStunden = 6
+                    ValidFrom = new DateOnly(2025, 1, 1),
+                    ValidTo = new DateOnly(2026, 5, 31),
+                    MondayHours = 6,
+                    TuesdayHours = 6,
+                    WednesdayHours = 7,
+                    ThursdayHours = 7,
+                    FridayHours = 6
                 },
-                new Wochenstunden
+                new WeeklySchedule
                 {
                     Id = 2,
-                    GueltigVon = new DateOnly(2026, 6, 1),
-                    GueltigBis = null,
-                    MontagStunden = 8,
-                    DienstagStunden = 6,
-                    MittwochStunden = 8,
-                    DonnerstagStunden = 8,
-                    FreitagStunden = 6
+                    ValidFrom = new DateOnly(2026, 6, 1),
+                    ValidTo = null,
+                    MondayHours = 8,
+                    TuesdayHours = 6,
+                    WednesdayHours = 8,
+                    ThursdayHours = 8,
+                    FridayHours = 6
                 });
         }
 
-        if (!await dbContext.Tage.AnyAsync())
+        if (!await dbContext.Workdays.AnyAsync())
         {
-            dbContext.Tage.Add(new Tag
+            dbContext.Workdays.Add(new Workday
             {
-                Datum = new DateOnly(2026, 6, 1),
-                Status = DayStatus.Arbeit,
-                KvStunden = 8,
-                NkvStunden = 0
+                Date = new DateOnly(2026, 6, 1),
+                Status = WorkdayStatus.Work,
+                BillableHours = 8,
+                NonBillableHours = 0
             });
         }
 

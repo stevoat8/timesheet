@@ -6,9 +6,9 @@ public class Workday
 {
     public DateOnly Date { get; set; }
 
-    public DayStatus Status { get; set; }
+    public WorkdayStatus Status { get; set; }
 
-    public double KvHours { get; set; }
+    public double BillableHours { get; set; }
 
-    public double NkvHours { get; set; }
+    public double NonBillableHours { get; set; }
 }

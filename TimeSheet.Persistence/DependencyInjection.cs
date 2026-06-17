@@ -10,7 +10,7 @@ public static class DependencyInjection
     public static void AddPersistence(this IServiceCollection services, string connectionString)
     {
         services.AddDbContext<TimeSheetDbContext>(options => options.UseSqlite(connectionString));
-        services.AddScoped<ITagRepository, TagRepository>();
-        services.AddScoped<IWochenstundenRepository, WochenstundenRepository>();
+        services.AddScoped<IWorkdayRepository, WorkdayRepository>();
+        services.AddScoped<IWeeklyScheduleRepository, WeeklyScheduleRepository>();
     }
 }

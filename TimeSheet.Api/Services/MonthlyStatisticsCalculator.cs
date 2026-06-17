@@ -5,54 +5,49 @@ namespace TimeSheet.Api.Services;
 
 public interface IMonthlyStatisticsCalculator
 {
-    MonthlySummary Calculate(IReadOnlyCollection<Workday> workdays, IReadOnlyCollection<Wochenstunden> wochenstunden);
+    MonthlySummary Calculate(IReadOnlyCollection<Workday> workdays, IReadOnlyCollection<WeeklySchedule> weeklySchedules);
 }
 
 internal class MonthlyStatisticsCalculator : IMonthlyStatisticsCalculator
 {
-    public MonthlySummary Calculate(IReadOnlyCollection<Workday> workdays, IReadOnlyCollection<Wochenstunden> wochenstunden)
+    public MonthlySummary Calculate(IReadOnlyCollection<Workday> workdays, IReadOnlyCollection<WeeklySchedule> weeklySchedules)
     {
-        var totalKvHours = RoundHours(workdays.Sum(x => x.KvHours));
-        var totalNkvHours = RoundHours(workdays.Sum(x => x.NkvHours));
-        var totalWorkedHours = totalKvHours + totalNkvHours;
-        var monthlyTargetHours = RoundHours(workdays.Sum(x => ResolveTargetHours(x, wochenstunden)));
-        var monthlyTargetKvHours = RoundHours(monthlyTargetHours * 0.95);
+        var totalBillableHours = RoundHours(workdays.Sum(x => x.BillableHours));
+        var totalNonBillableHours = RoundHours(workdays.Sum(x => x.NonBillableHours));
+        var totalWorkedHours = totalBillableHours + totalNonBillableHours;
+        var monthlyTargetHours = RoundHours(workdays.Sum(x => ResolveTargetHours(x, weeklySchedules)));
+        var monthlyTargetBillableHours = RoundHours(monthlyTargetHours * 0.95);
 
         return new MonthlySummary
         {
-            TotalKvHours = totalKvHours,
-            TotalNkvHours = totalNkvHours,
-            KvPercentage = totalWorkedHours == 0 ? 0 : RoundHours(totalKvHours / totalWorkedHours * 100),
-            NkvPercentage = totalWorkedHours == 0 ? 0 : RoundHours(totalNkvHours / totalWorkedHours * 100),
+            TotalBillableHours = totalBillableHours,
+            TotalNonBillableHours = totalNonBillableHours,
+            BillablePercentage = totalWorkedHours == 0 ? 0 : RoundHours(totalBillableHours / totalWorkedHours * 100),
+            NonBillablePercentage = totalWorkedHours == 0 ? 0 : RoundHours(totalNonBillableHours / totalWorkedHours * 100),
             MonthlyTargetHours = monthlyTargetHours,
-            MonthlyTargetKvHours = monthlyTargetKvHours,
-            BonusHours = RoundHours(Math.Max(0, totalKvHours - monthlyTargetKvHours))
+            MonthlyTargetBillableHours = monthlyTargetBillableHours,
+            BonusHours = RoundHours(Math.Max(0, totalBillableHours - monthlyTargetBillableHours))
         };
     }
 
-    private static double ResolveTargetHours(Workday workday, IReadOnlyCollection<Wochenstunden> wochenstunden)
+    private static double ResolveTargetHours(Workday workday, IReadOnlyCollection<WeeklySchedule> weeklySchedules)
     {
-        if (workday.Status is DayStatus.Urlaub or DayStatus.Feiertag or DayStatus.Frei)
+        if (workday.Status is WorkdayStatus.Vacation or WorkdayStatus.PublicHoliday or WorkdayStatus.Off)
         {
             return 0;
         }
 
-        var plan = wochenstunden.FirstOrDefault(x =>
-            x.GueltigVon <= workday.Date &&
-            (x.GueltigBis == null || x.GueltigBis >= workday.Date));
+        var schedule = weeklySchedules.FirstOrDefault(x =>
+            x.ValidFrom <= workday.Date &&
+            (x.ValidTo == null || x.ValidTo >= workday.Date));
 
-        if (plan is null)
+        if (schedule is null)
         {
-            throw new InvalidOperationException($"Kein Wochenstunden-Datensatz fuer {workday.Date:yyyy-MM-dd} gefunden.");
+            throw new InvalidOperationException($"No weekly schedule found for {workday.Date:yyyy-MM-dd}.");
         }
 
-        var hours = plan.GetSollstunden(workday.Date.DayOfWeek);
-        if (hours is null)
-        {
-            return 0;
-        }
-
-        return hours.Value;
+        var hours = schedule.GetTargetHours(workday.Date.DayOfWeek);
+        return hours ?? 0;
     }
 
     private static double RoundHours(double value)

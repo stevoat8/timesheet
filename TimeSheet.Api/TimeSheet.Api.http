@@ -1,11 +1,11 @@
 @TimeSheet_Api_HostAddress = http://localhost:5020
 
-GET {{TimeSheet_Api_HostAddress}}/api/wochenstunden
+GET {{TimeSheet_Api_HostAddress}}/api/weekly-schedules
 Accept: application/json
 
 ###
 
-GET {{TimeSheet_Api_HostAddress}}/api/wochenstunden?datum=2026-06-01
+GET {{TimeSheet_Api_HostAddress}}/api/weekly-schedules?date=2026-06-01
 Accept: application/json
 
 ###
@@ -15,5 +15,5 @@ Accept: application/json
 
 ###
 
-GET {{TimeSheet_Api_HostAddress}}/api/tage/2026-06-01
+GET {{TimeSheet_Api_HostAddress}}/api/workdays/2026-06-01
 Accept: application/json

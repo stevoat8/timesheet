@@ -17,68 +17,68 @@ namespace TimeSheet.Persistence.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.2");
 
-            modelBuilder.Entity("TimeSheet.Domain.Models.Tag", b =>
-                {
-                    b.Property<DateOnly>("Datum")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("Datum");
-
-                    b.Property<double>("KvStunden")
-                        .HasColumnType("REAL")
-                        .HasColumnName("KvStunden");
-
-                    b.Property<double>("NkvStunden")
-                        .HasColumnType("REAL")
-                        .HasColumnName("NkvStunden");
-
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("Status");
-
-                    b.HasKey("Datum");
-
-                    b.ToTable("Tage", (string)null);
-                });
-
-            modelBuilder.Entity("TimeSheet.Domain.Models.Wochenstunden", b =>
+            modelBuilder.Entity("TimeSheet.Domain.Models.WeeklySchedule", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER")
                         .HasColumnName("Id");
 
-                    b.Property<double>("DienstagStunden")
+                    b.Property<double>("FridayHours")
                         .HasColumnType("REAL")
-                        .HasColumnName("DienstagStunden");
+                        .HasColumnName("FridayHours");
 
-                    b.Property<double>("DonnerstagStunden")
+                    b.Property<double>("MondayHours")
                         .HasColumnType("REAL")
-                        .HasColumnName("DonnerstagStunden");
+                        .HasColumnName("MondayHours");
 
-                    b.Property<double>("FreitagStunden")
+                    b.Property<double>("ThursdayHours")
                         .HasColumnType("REAL")
-                        .HasColumnName("FreitagStunden");
+                        .HasColumnName("ThursdayHours");
 
-                    b.Property<DateOnly?>("GueltigBis")
+                    b.Property<double>("TuesdayHours")
+                        .HasColumnType("REAL")
+                        .HasColumnName("TuesdayHours");
+
+                    b.Property<DateOnly>("ValidFrom")
                         .HasColumnType("TEXT")
-                        .HasColumnName("GueltigBis");
+                        .HasColumnName("ValidFrom");
 
-                    b.Property<DateOnly>("GueltigVon")
+                    b.Property<DateOnly?>("ValidTo")
                         .HasColumnType("TEXT")
-                        .HasColumnName("GueltigVon");
+                        .HasColumnName("ValidTo");
 
-                    b.Property<double>("MittwochStunden")
+                    b.Property<double>("WednesdayHours")
                         .HasColumnType("REAL")
-                        .HasColumnName("MittwochStunden");
-
-                    b.Property<double>("MontagStunden")
-                        .HasColumnType("REAL")
-                        .HasColumnName("MontagStunden");
+                        .HasColumnName("WednesdayHours");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Wochenstunden", (string)null);
+                    b.ToTable("WeeklySchedules", (string)null);
+                });
+
+            modelBuilder.Entity("TimeSheet.Domain.Models.Workday", b =>
+                {
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("Date");
+
+                    b.Property<double>("BillableHours")
+                        .HasColumnType("REAL")
+                        .HasColumnName("BillableHours");
+
+                    b.Property<double>("NonBillableHours")
+                        .HasColumnType("REAL")
+                        .HasColumnName("NonBillableHours");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("Status");
+
+                    b.HasKey("Date");
+
+                    b.ToTable("Workdays", (string)null);
                 });
 #pragma warning restore 612, 618
         }
